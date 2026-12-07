@@ -1,0 +1,61 @@
+{
+  "name": "coinlore-crypto-api",
+  "version": "1.0.0",
+  "description": "Free cryptocurrency API for JavaScript and TypeScript. Live crypto prices, historical OHLCV, market data, technical analysis, forecasts and exchange data. No API key required.",
+  "keywords": [
+    "crypto",
+    "cryptocurrency",
+    "crypto-api",
+    "cryptocurrency-api",
+    "bitcoin",
+    "ethereum",
+    "crypto-prices",
+    "market-data",
+    "financial-data",
+    "ohlcv",
+    "historical-data",
+    "technical-analysis",
+    "price-prediction",
+    "free-api",
+    "coinlore",
+    "altcoins",
+    "crypto-screener",
+    "exchange",
+    "trading",
+    "typescript"
+  ],
+  "homepage": "https://github.com/coinlore/coinlore-crypto-api-js#readme",
+  "bugs": "https://github.com/coinlore/coinlore-crypto-api-js/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coinlore/coinlore-crypto-api-js.git"
+  },
+  "license": "MIT",
+  "author": "CoinLore <contact@coinlore.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "test": "npm run build && node --test test/client.test.js",
+    "test:live": "npm run build && COINLORE_LIVE=1 node --test test/live.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
