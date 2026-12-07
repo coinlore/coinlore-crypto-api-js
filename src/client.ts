@@ -117,7 +117,7 @@ export class Coinlore {
    * @param vs Up to 10 currency codes, default USD. `btc` is supported.
    * @param include Any of `market_cap`, `volume_24h` and `change_24h`.
    */
-  price(ids: Ids, options: { vs?: Codes; include?: Codes } = {}) {
+  price(ids: Ids, options: { vs?: Codes; include?: Codes } = {}): Promise<ApiResponse<Record<string, PriceEntry>, PriceMeta>> {
     return this.get<ApiResponse<Record<string, PriceEntry>, PriceMeta>>("price", { ids, ...options });
   }
 
@@ -126,7 +126,7 @@ export class Coinlore {
    *
    * @param includeMarket Add `price_usd` and `percent_change_24h`.
    */
-  search(query: string, options: { includeMarket?: boolean } = {}) {
+  search(query: string, options: { includeMarket?: boolean } = {}): Promise<ApiResponse<SearchResult[]>> {
     return this.get<ApiResponse<SearchResult[]>>("search", {
       q: query,
       include: options.includeMarket ? "market" : undefined,
@@ -134,7 +134,7 @@ export class Coinlore {
   }
 
   /** The asset directory. */
-  assets() {
+  assets(): Promise<ApiResponse<JsonObject[]>> {
     return this.get<ApiResponse<JsonObject[]>>("assets");
   }
 
@@ -144,7 +144,7 @@ export class Coinlore {
    * @param currency Add `price`, `market_cap` and `volume_24h` in this currency, such as `EUR`.
    * @param currencies Add a `prices` object for up to 10 currencies. Use one or the other.
    */
-  ticker(ids: Ids, options: { currency?: string; currencies?: Codes } = {}) {
+  ticker(ids: Ids, options: { currency?: string; currencies?: Codes } = {}): Promise<ApiResponse<Quote[], QuoteMeta>> {
     return this.get<ApiResponse<Quote[], QuoteMeta>>("ticker", { id: ids, ...options });
   }
 
@@ -152,7 +152,7 @@ export class Coinlore {
    * One page of quotes for all coins, by rank. `limit` is 1-100.
    * `meta.next_start` is the next page's `start`, or null at the end.
    */
-  tickers(options: { start?: number; limit?: number; currency?: string; currencies?: Codes } = {}) {
+  tickers(options: { start?: number; limit?: number; currency?: string; currencies?: Codes } = {}): Promise<ApiResponse<Quote[], QuoteMeta>> {
     return this.get<ApiResponse<Quote[], QuoteMeta>>("tickers", {
       start: options.start ?? 0,
       limit: options.limit ?? 100,
@@ -168,12 +168,12 @@ export class Coinlore {
   }
 
   /** Coin details, links, supply, price milestones, sectors and contracts. */
-  coinInfo(coinId: CoinId) {
+  coinInfo(coinId: CoinId): Promise<ApiResponse<JsonObject>> {
     return this.get<ApiResponse<JsonObject>>("coin/info", { id: coinId });
   }
 
   /** Daily USD candles, newest first. `limit` is 1-365 (default 365). */
-  ohlcv(coinId: CoinId, options: { limit?: number } = {}) {
+  ohlcv(coinId: CoinId, options: { limit?: number } = {}): Promise<ApiResponse<Candle[]>> {
     return this.get<ApiResponse<Candle[]>>("coin/ohlcv", { coin: coinId, limit: options.limit });
   }
 
@@ -182,7 +182,7 @@ export class Coinlore {
    *
    * @param interval `1h` (default, up to 24 points) or `30m` (up to 48).
    */
-  history(coinId: CoinId, options: { interval?: "1h" | "30m"; limit?: number } = {}) {
+  history(coinId: CoinId, options: { interval?: "1h" | "30m"; limit?: number } = {}): Promise<ApiResponse<PricePoint[]>> {
     return this.get<ApiResponse<PricePoint[]>>("coin/history", { id: coinId, ...options });
   }
 
@@ -191,7 +191,7 @@ export class Coinlore {
    *
    * @param period `24h`, `7d` (default), `30d`, `90d` or `1y`.
    */
-  sparklines(ids: Ids, options: { period?: "24h" | "7d" | "30d" | "90d" | "1y" } = {}) {
+  sparklines(ids: Ids, options: { period?: "24h" | "7d" | "30d" | "90d" | "1y" } = {}): Promise<ApiResponse<Record<string, { id: string; prices: (number | null)[] }>>> {
     return this.get<ApiResponse<Record<string, { id: string; prices: (number | null)[] }>>>("sparklines", {
       ids,
       ...options,
@@ -199,7 +199,7 @@ export class Coinlore {
   }
 
   /** Up to 50 markets for a coin, highest USD volume first. */
-  markets(coinId: CoinId) {
+  markets(coinId: CoinId): Promise<ApiResponse<Market[]>> {
     return this.get<ApiResponse<Market[]>>("coin/markets", { id: coinId });
   }
 
@@ -207,7 +207,7 @@ export class Coinlore {
    * The daily technical rating, signal counts and indicators. Throws `NotFoundError`
    * with code `technicals_not_available` when the coin has no current snapshot.
    */
-  async technicals(coinId: CoinId, options: { interval?: "1d" } = {}) {
+  async technicals(coinId: CoinId, options: { interval?: "1d" } = {}): Promise<ApiResponse<Technicals>> {
     return wrapped<Technicals>(await this.get("coin/technicals", { id: coinId, ...options }));
   }
 
@@ -216,22 +216,22 @@ export class Coinlore {
    * output, not guaranteed prices. Throws `NotFoundError` with code
    * `forecast_not_available` when the coin has none.
    */
-  forecast(coinId: CoinId) {
+  forecast(coinId: CoinId): Promise<ApiResponse<Forecast, ForecastMeta>> {
     return this.get<ApiResponse<Forecast, ForecastMeta>>("coin/forecast", { id: coinId });
   }
 
   /** Liquidity rating, active exchange and market counts, and data quality. */
-  liquidity(coinId: CoinId) {
+  liquidity(coinId: CoinId): Promise<ApiResponse<Liquidity, LiquidityMeta>> {
     return this.get<ApiResponse<Liquidity, LiquidityMeta>>("coin/liquidity", { id: coinId });
   }
 
   /** 7d, 30d, 90d, 1y and YTD returns, ATH drawdown and 30-day volatility. */
-  async performance(coinId: CoinId) {
+  async performance(coinId: CoinId): Promise<ApiResponse<Performance>> {
     return wrapped<Performance>(await this.get("performance", { id: coinId }));
   }
 
   /** Reddit and Twitter statistics. */
-  socialStats(coinId: CoinId) {
+  socialStats(coinId: CoinId): Promise<ApiResponse<JsonObject>> {
     return this.get<ApiResponse<JsonObject>>("coin/social_stats", { id: coinId });
   }
 
@@ -239,14 +239,14 @@ export class Coinlore {
    * Compare 2 to 5 coins: returns, volatility, drawdown, correlation and a normalized
    * chart. `days` is 7-365 (default 90).
    */
-  compare(ids: Ids, options: { days?: number } = {}) {
+  compare(ids: Ids, options: { days?: number } = {}): Promise<ApiResponse<JsonObject>> {
     return this.get<ApiResponse<JsonObject>>("compare", { ids, ...options });
   }
 
   // ---------------------------------------------------------------- currencies
 
   /** Supported currency codes and their rates per USD. */
-  currencies() {
+  currencies(): Promise<ApiResponse<Currency[]>> {
     return this.get<ApiResponse<Currency[]>>("currencies");
   }
 
@@ -257,19 +257,19 @@ export class Coinlore {
    * @param to Coin ID, slug, or a currency code from `currencies()`.
    * @param amount Positive amount, default 1. Pass a string to keep exact precision.
    */
-  convert(from: CoinId, to: CoinId, amount?: NumberLike) {
+  convert(from: CoinId, to: CoinId, amount?: NumberLike): Promise<ApiResponse<Conversion>> {
     return this.get<ApiResponse<Conversion>>("convert", { from, to, amount });
   }
 
   // ---------------------------------------------------------------- sectors
 
   /** Every sector with its member count, market cap, volume and change. */
-  sectors() {
+  sectors(): Promise<ApiResponse<Sector[]>> {
     return this.get<ApiResponse<Sector[]>>("sectors");
   }
 
   /** One page of a sector's member quotes, by market cap. `limit` is 1-100. */
-  sector(sectorId: string, options: { start?: number; limit?: number } = {}) {
+  sector(sectorId: string, options: { start?: number; limit?: number } = {}): Promise<ApiResponse<Quote[], QuoteMeta>> {
     return this.get<ApiResponse<Quote[], QuoteMeta>>("sector", {
       id: sectorId,
       start: options.start ?? 0,
@@ -286,34 +286,34 @@ export class Coinlore {
   // ---------------------------------------------------------------- exchanges
 
   /** The exchange directory. */
-  exchanges() {
+  exchanges(): Promise<ApiResponse<Exchange[]>> {
     return this.get<ApiResponse<Exchange[]>>("exchanges");
   }
 
   /** Exchange details and up to 100 trading pairs. */
-  exchange(exchangeId: CoinId) {
+  exchange(exchangeId: CoinId): Promise<ApiResponse<JsonObject>> {
     return this.get<ApiResponse<JsonObject>>("exchange", { id: exchangeId });
   }
 
   // ---------------------------------------------------------------- market overview
 
   /** Total market cap and volume, dominance and 24-hour changes. */
-  globalMarket() {
+  globalMarket(): Promise<ApiResponse<GlobalMarket>> {
     return this.get<ApiResponse<GlobalMarket>>("global");
   }
 
   /** The Crypto Fear & Greed Index (0-100) from alternative.me. */
-  fearAndGreed() {
+  fearAndGreed(): Promise<ApiResponse<FearAndGreed>> {
     return this.get<ApiResponse<FearAndGreed>>("fear-and-greed");
   }
 
   /** Up to 20 biggest winners and losers. `sort` is `1h`, `24h` (default) or `7d`. */
-  movers(options: { sort?: "1h" | "24h" | "7d" } = {}) {
+  movers(options: { sort?: "1h" | "24h" | "7d" } = {}): Promise<ApiResponse<Movers>> {
     return this.get<ApiResponse<Movers>>("movers", options);
   }
 
   /** Coins matching every given filter. Bounds are inclusive. */
-  screener(filters: ScreenerFilters & { start?: number; limit?: number } = {}) {
+  screener(filters: ScreenerFilters & { start?: number; limit?: number } = {}): Promise<ApiResponse<ScreenerRow[], JsonObject>> {
     return this.get<ApiResponse<ScreenerRow[], JsonObject>>("screener", {
       min_rsi: filters.minRsi,
       max_rsi: filters.maxRsi,

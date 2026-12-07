@@ -253,9 +253,11 @@ describe("toNumber", () => {
 });
 
 describe("version", () => {
-  it("matches package.json", async () => {
+  it("matches package.json and jsr.json", async () => {
     const { readFile } = await import("node:fs/promises");
     const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
     assert.equal(VERSION, pkg.version);
+    const jsr = JSON.parse(await readFile(new URL("../jsr.json", import.meta.url), "utf8"));
+    assert.equal(jsr.version, pkg.version);
   });
 });
