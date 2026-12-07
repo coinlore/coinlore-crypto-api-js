@@ -1,5 +1,5 @@
 {
-  "name": "@coinlore/crypto-api",
+  "name": "@coinlore/coinlore-crypto-api",
   "version": "1.0.0",
   "exports": "./src/index.ts",
   "publish": {
