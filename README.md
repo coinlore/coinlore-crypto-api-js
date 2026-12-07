@@ -13,43 +13,6 @@ The official JavaScript and TypeScript SDK for the free [CoinLore Cryptocurrency
 
 [API documentation](https://www.coinlore.com/cryptocurrency-data-api) · [CoinLore website](https://www.coinlore.com) · [Changelog](https://github.com/coinlore/coinlore-crypto-api-js/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/coinlore/coinlore-crypto-api-js/issues)
 
-## Features
-
-- **Live cryptocurrency prices**: Bitcoin, Ethereum, Solana and thousands of altcoins, in USD, BTC and 10+ fiat currencies.
-- **Historical market data**: daily OHLCV candles, price history and sparklines.
-- **Technical analysis**: RSI, indicators and daily technical ratings.
-- **Price predictions**: short-term and long-term model-based forecasts.
-- **Exchange data**: trading pairs, volumes, liquidity ratings and market information.
-- **Crypto market analytics**: market dominance, the Fear & Greed Index, sectors, performance comparisons and cryptocurrency screening.
-- **Zero dependencies**: built on the standard `fetch`. Works in Node.js 20+, browsers, Deno, Bun and Cloudflare Workers.
-- **Fully typed**: written in TypeScript, with types for responses, options and errors.
-- **Exact values**: prices arrive as decimal strings, so no precision is lost before you choose how to handle them.
-- **Reliable requests**: automatic retries, typed errors and async iterators for pagination.
-
-## Endpoint coverage
-
-| Category | Features |
-| --- | --- |
-| Cryptocurrency prices | Live quotes, market caps, trading volumes, prices in 10+ fiat currencies, conversion |
-| Historical data | Daily OHLCV candles, intraday prices for the last 24 hours, sparklines |
-| Technical analysis | RSI, MACD, moving averages and daily technical ratings |
-| Price predictions | Short-term and long-term forecasts |
-| Market analytics | Fear & Greed Index, market dominance, top gainers and losers |
-| Research tools | Screener, coin comparisons, performance and volatility |
-| Exchange data | Trading pairs, liquidity ratings, exchange information |
-| Asset discovery | Search by name, symbol or contract address, sectors, asset directory |
-
-## Use cases
-
-- Cryptocurrency portfolio trackers and dashboards
-- Crypto price widgets and tickers for websites
-- Trading bots and quantitative research
-- Cryptocurrency price alerts and market monitoring
-- Discord and Telegram crypto bots
-- AI agents and cryptocurrency research applications
-- Cryptocurrency screeners and market research tools
-- Crypto websites, React, Vue and Next.js apps
-
 ## Installation
 
 ```bash
@@ -76,7 +39,7 @@ console.log(await client.ohlcv(90, { limit: 30 }));
 console.log(await client.technicals(90));
 ```
 
-No API key or configuration required. CommonJS code can use `const { Coinlore } = require("coinlore-crypto-api")` on Node.js 22 and later.
+No API key or configuration required. The package is ESM. CommonJS code can also use `const { Coinlore } = require("coinlore-crypto-api")` on Node.js 20.19+ and 22.12+, where `require()` of ES modules is enabled by default; earlier Node.js versions need `import()`.
 
 Every method resolves to the API's JSON: an object with `data` and, for most routes, `meta`, which holds sync times, pagination and sources. Coins can be named by slug or symbol in `price()`, `search()`, `compare()` and `convert()`. Other methods take CoinLore's numeric coin ID (Bitcoin is `90`, Ethereum `80`), which `price()` and `search()` return.
 
@@ -90,6 +53,43 @@ toNumber(data[0].price_usd);   // 48277.551052632
 ```
 
 > This SDK supports CoinLore API v2. The existing [v1 SDK](https://github.com/coinlore/NodeJS-Client-For-CoinLore-API) (`npm install coinlore-crypto-prices`) remains available, and both packages can be installed side by side.
+
+## Features
+
+- **Live cryptocurrency prices**: Bitcoin, Ethereum, Solana and thousands of altcoins, in USD, BTC and 10+ fiat currencies.
+- **Historical market data**: daily OHLCV candles, price history and sparklines.
+- **Technical analysis**: RSI, indicators and daily technical ratings.
+- **Price predictions**: short-term and long-term model-based forecasts.
+- **Exchange data**: trading pairs, volumes, liquidity ratings and market information.
+- **Crypto market analytics**: market dominance, the Fear & Greed Index, sectors, performance comparisons and cryptocurrency screening.
+- **Zero runtime dependencies**: built on the standard `fetch`. Works in Node.js 20+, browsers, Deno, Bun and Cloudflare Workers.
+- **Fully typed**: written in TypeScript, with types for responses, options and errors.
+- **Decimal precision**: prices arrive as decimal strings, so no precision is lost before you choose how to handle them.
+- **Reliable requests**: automatic retries, typed errors and async iterators for pagination.
+
+## Endpoint coverage
+
+| Category | Features |
+| --- | --- |
+| Cryptocurrency prices | Live quotes, market caps, trading volumes, prices in 10+ fiat currencies, conversion |
+| Historical data | Daily OHLCV candles, intraday prices for the last 24 hours, sparklines |
+| Technical analysis | RSI, MACD, moving averages and daily technical ratings |
+| Price predictions | Short-term and long-term forecasts |
+| Market analytics | Fear & Greed Index, market dominance, top gainers and losers |
+| Research tools | Screener, coin comparisons, performance and volatility |
+| Exchange data | Trading pairs, liquidity ratings, exchange information |
+| Asset discovery | Search by name, symbol or contract address, sectors, asset directory |
+
+## Use cases
+
+- Cryptocurrency portfolio trackers and dashboards
+- Crypto price widgets and tickers for websites
+- Trading bots and quantitative research
+- Cryptocurrency price alerts and market monitoring
+- Discord and Telegram crypto bots
+- AI agents and cryptocurrency research applications
+- Cryptocurrency screeners and market research tools
+- Crypto websites, React, Vue and Next.js apps
 
 ## Examples
 
@@ -224,7 +224,7 @@ const client = new Coinlore({
 });
 ```
 
-In browsers, the client sends no custom headers, so requests need no CORS preflight; `userAgent` applies outside browsers.
+Browser requests work because the CoinLore API answers with an `Access-Control-Allow-Origin: *` CORS header. In browsers, the client also sends no custom headers, so each request is a simple CORS request with no preflight. A self-hosted or proxied `baseUrl` must send that CORS header too. `userAgent` applies outside browsers.
 
 ## Development
 
