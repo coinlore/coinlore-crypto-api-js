@@ -11,7 +11,7 @@
 
 The official JavaScript and TypeScript SDK for the free [CoinLore Cryptocurrency API](https://www.coinlore.com/cryptocurrency-data-api) (v2). Access live cryptocurrency prices, historical market data, market capitalization, trading volume and advanced crypto analytics for 15,000+ cryptocurrencies, from Node.js, browsers, Deno, Bun and edge runtimes.
 
-[API documentation](https://www.coinlore.com/cryptocurrency-data-api) · [CoinLore website](https://www.coinlore.com) · [Changelog](https://github.com/coinlore/coinlore-crypto-api-js/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/coinlore/coinlore-crypto-api-js/issues)
+[API documentation](https://www.coinlore.com/cryptocurrency-data-api) · [MCP server for AI assistants](https://www.coinlore.com/crypto-mcp-server) · [CoinLore website](https://www.coinlore.com) · [Changelog](https://github.com/coinlore/coinlore-crypto-api-js/blob/main/CHANGELOG.md) · [Report an issue](https://github.com/coinlore/coinlore-crypto-api-js/issues)
 
 ## Installation
 
@@ -90,6 +90,16 @@ toNumber(data[0].price_usd);   // 48277.551052632
 - AI agents and cryptocurrency research applications
 - Cryptocurrency screeners and market research tools
 - Crypto websites, React, Vue and Next.js apps
+
+## AI assistants (MCP)
+
+Working with an AI assistant or agent instead of code? The free [CoinLore MCP server](https://www.coinlore.com/crypto-mcp-server) connects Claude, Cursor, VS Code and other Model Context Protocol clients to the same market data, with 27 read-only tools and no API key. Add this server URL to your client:
+
+```
+https://mcp.coinlore.com/mcp
+```
+
+See the [MCP server documentation](https://www.coinlore.com/crypto-mcp-server) for setup in each client.
 
 ## Examples
 
