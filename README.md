@@ -227,12 +227,15 @@ The public API has no monthly request quotas. Fair-use and rate limits may apply
 
 ```js
 const client = new Coinlore({
+  baseUrl: "https://api.coinlore.net",  // the default
   timeout: 10_000,        // milliseconds per request
   maxRetries: 2,          // 0 disables retries
   userAgent: "my-app/1.0",
   fetch: customFetch,     // optional fetch implementation
 });
 ```
+
+Requests go to the official API host, `https://api.coinlore.net`. Change `baseUrl` only to route requests through your own proxy or mirror.
 
 Browser requests work because the CoinLore API answers with an `Access-Control-Allow-Origin: *` CORS header. In browsers, the client also sends no custom headers, so each request is a simple CORS request with no preflight. A self-hosted or proxied `baseUrl` must send that CORS header too. `userAgent` applies outside browsers.
 
